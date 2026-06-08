@@ -1,0 +1,531 @@
+/* ============================================================
+   PDF Merger — Global Styles
+   ============================================================ */
+
+/* ---- Reset / Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f0f4f8;
+    color: #1e293b;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---- Navbar ---- */
+.app-navbar {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    padding: 0.85rem 0;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.app-navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.navbar-brand-custom .brand-icon {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.brand-text strong { font-weight: 800; }
+
+.navbar-right {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.nav-link-custom {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-link-custom:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* ---- Hero Section ---- */
+.hero-section {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 60%, #60a5fa 100%);
+    padding: 4rem 1rem 5.5rem;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #f0f4f8;
+    clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+.hero-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1.5rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.88;
+    max-width: 480px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* ---- App Section ---- */
+.app-section {
+    padding: 2rem 1rem 4rem;
+    flex: 1;
+}
+
+/* ---- Merger Card ---- */
+.merger-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 8px 40px rgba(30, 64, 175, 0.1);
+    max-width: 780px;
+    margin: -2rem auto 2.5rem;
+    position: relative;
+}
+
+/* ---- Alerts ---- */
+.alert-custom {
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.925rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.alert-danger-custom {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.alert-success-custom {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    background: #16a34a;
+    color: #fff;
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.download-btn:hover {
+    background: #15803d;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* ---- Upload Zone ---- */
+.upload-zone {
+    border: 2.5px dashed #93c5fd;
+    border-radius: 16px;
+    background: #eff6ff;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+}
+
+.upload-zone.drag-over {
+    border-color: #2563eb;
+    background: #dbeafe;
+    transform: scale(1.01);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.2);
+}
+
+.upload-zone-content { pointer-events: none; }
+
+.upload-icon {
+    font-size: 3rem;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.upload-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e40af;
+    margin-bottom: 0.35rem;
+}
+
+.upload-subtitle {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+
+.btn-browse {
+    display: inline-flex;
+    align-items: center;
+    background: #2563eb;
+    color: #fff;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    pointer-events: all;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.35);
+}
+
+.btn-browse:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* ---- File List ---- */
+.file-list-section {
+    margin-top: 1.75rem;
+}
+
+.file-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.file-list-title {
+    font-size: 0.975rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-count {
+    background: #2563eb;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 0.1rem 0.55rem;
+    min-width: 24px;
+    text-align: center;
+}
+
+.file-list-hint {
+    font-size: 0.78rem;
+    color: #94a3b8;
+}
+
+.file-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    cursor: grab;
+}
+
+.file-item:active { cursor: grabbing; }
+.file-item.dragging {
+    opacity: 0.5;
+    box-shadow: 0 8px 30px rgba(30,64,175,0.18);
+}
+
+.file-item.drag-target {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.drag-handle {
+    color: #94a3b8;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.file-pdf-icon {
+    color: #ef4444;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-size {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+.btn-remove-file {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-remove-file:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+/* ---- Action Bar ---- */
+.action-bar {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-primary-custom {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: #fff;
+    padding: 0.7rem 2rem;
+    border-radius: 12px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 18px rgba(37,99,235,0.35);
+}
+
+.btn-primary-custom:hover {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+}
+
+.btn-secondary-custom {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary-custom:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    border-color: #fecaca;
+}
+
+/* ---- Progress ---- */
+.progress-section {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.progress-label {
+    font-size: 0.9rem;
+    color: #3b82f6;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+.progress-track {
+    background: #e0f2fe;
+    border-radius: 20px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 20px;
+    animation: progressAnim 1.5s ease-in-out infinite;
+}
+
+@keyframes progressAnim {
+    0%   { width: 10%; }
+    50%  { width: 80%; }
+    100% { width: 10%; }
+}
+
+/* ---- Feature Cards ---- */
+.features-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.25rem;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(30,64,175,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(30,64,175,0.12);
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    color: #2563eb;
+    margin: 0 auto 0.9rem;
+}
+
+.feature-card h6 {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1e293b;
+    margin-bottom: 0.4rem;
+}
+
+.feature-card p {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ---- Footer ---- */
+.app-footer {
+    background: #1e293b;
+    color: #94a3b8;
+    padding: 1.25rem;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+.app-footer a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.app-footer a:hover { color: #93c5fd; text-decoration: underline; }
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+    .hero-title  { font-size: 1.75rem; }
+    .merger-card { padding: 1.5rem 1rem; }
+    .action-bar  { flex-direction: column-reverse; }
+    .btn-primary-custom, .btn-secondary-custom { width: 100%; justify-content: center; }
+}
